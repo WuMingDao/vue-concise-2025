@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue Directives</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="style.css" rel="stylesheet" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <h1 v-bind:class="textColor">Demo</h1>
+
+      <select id="color-select" title="Change text color" v-model="textColor">
+        <option value="red-text">Red</option>
+        <option value="blue-text">Blue</option>
+      </select>
+
+      <button
+        type="button"
+        v-bind:disabled="isDisabled"
+        v-on:click="handleClickToDisable"
+      >
+        Click To Disable Me
+      </button>
+      <button type="button" v-on:click="handleClickToEnable">
+        Click To Enable Above
+      </button>
+    </div>
+  </body>
+
+  <script src="./main.js"></script>
+</html>
