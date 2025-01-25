@@ -42,6 +42,24 @@
           };
         },
 
+        watch: {
+          username(newUsername) {
+            if (newUsername.length < 3) {
+              this.is_username_error = "input-error";
+            } else {
+              this.is_username_error = "";
+            }
+          },
+
+          password(newPassword) {
+            if (newPassword.length < 3) {
+              this.is_password_error = "input-error";
+            } else {
+              this.is_password_error = "";
+            }
+          },
+        },
+
         methods: {
           handleSubmit() {
             // event.preventDefault();
@@ -62,6 +80,16 @@
 
             alert(`username: ${this.username} \npassword: ${this.password}`);
           },
+
+          handleUsernameInput() {
+            if (this.username.length < 3) {
+              this.is_username_error = "input-error";
+            } else {
+              this.is_username_error = "";
+            }
+          },
+
+          handlePasswordInput() {},
         },
       };
 
