@@ -13,25 +13,49 @@
       <main>
         <section class="settings">
           <div class="settings-container">
-            <label>perspective: X px;</label>
-            <input title="perspective" type="range" min="0" max="999" />
+            <label>perspective: {{ perspective}} px;</label>
+            <input
+              title="perspective"
+              type="range"
+              min="0"
+              max="999"
+              v-model="perspective"
+            />
 
-            <label>rotateX: X deg; </label>
-            <input title="rotateX" type="range" min="-180" max="180" />
+            <label>rotateX: {{rotateX}} deg; </label>
+            <input
+              title="rotateX"
+              type="range"
+              min="-180"
+              max="180"
+              v-model="rotateX"
+            />
 
-            <label>rotateY: X deg; </label>
-            <input title="rotateY" type="range" min="-180" max="180" />
+            <label>rotateY: {{rotateY}} deg; </label>
+            <input
+              title="rotateY"
+              type="range"
+              min="-180"
+              max="180"
+              v-model="rotateY"
+            />
 
-            <label>rotateZ: X deg; </label>
-            <input title="rotateZ" type="range" min="-180" max="180" />
+            <label>rotateZ: {{rotateZ}} deg; </label>
+            <input
+              title="rotateZ"
+              type="range"
+              min="-180"
+              max="180"
+              v-model="rotateZ"
+            />
 
-            <button type="button">Reset</button>
+            <button type="button" v-on:click="reset">Reset</button>
           </div>
         </section>
         <section class="output">
           <div class="box-container">
             <!-- Set style -->
-            <div class="box"></div>
+            <div class="box" v-bind:style="transformStyle"></div>
           </div>
         </section>
       </main>
