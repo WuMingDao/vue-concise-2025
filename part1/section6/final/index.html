@@ -13,16 +13,18 @@
       <hr />
       <br />
 
-      <input placeholder="Enter content to add" />
+      <input placeholder="Enter content to add" v-model="inputText" />
       <br />
       <br />
-      <button>Add</button>
+      <button v-on:click="addTodo">Add</button>
       <br />
       <br />
 
       <!-- Todo List -->
       <ul>
-        <li>demo<button>&times;</button></li>
+        <li v-for="(todoItem, idx) in todoArray" v-bind:key="idx">
+          {{ todoItem }}<button v-on:click="removeTodo(idx)">&times;</button>
+        </li>
       </ul>
     </div>
 
