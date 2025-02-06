@@ -23,8 +23,11 @@
       <!-- Todo List -->
       <ul>
         <li v-for="(todoItem, idx) in todoArray" v-bind:key="idx">
-          <div>{{ todoItem }}</div>
-          <button>Complete</button
+          <div v-bind:class="todoItem.isCompleted ? 'deleted' : ''">
+            {{ todoItem.value }}
+          </div>
+          <button v-if="!todoItem.isCompleted" v-on:click="completeTodo(idx)">
+            Complete</button
           ><button v-on:click="removeTodo(idx)">&times;</button>
         </li>
       </ul>

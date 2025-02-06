@@ -6,15 +6,8 @@ createApp({
   data() {
     return {
       todoArray: [
-        "Vue",
-        "React",
-        "Nuxt",
-        "NextJS",
-        "Node",
-        "NestJS",
-        "React Native",
-        "Electron",
-        "Rust",
+        { value: "Vue", isCompleted: false },
+        { value: "React", isCompleted: false },
       ],
       inputText: "",
     };
@@ -34,6 +27,19 @@ createApp({
 
     removeTodo(removeIdx) {
       this.todoArray = this.todoArray.filter((_todo, idx) => idx !== removeIdx);
+    },
+
+    completeTodo(completeIdx) {
+      this.todoArray = this.todoArray.map((todo, idx) => {
+        if (idx === completeIdx) {
+          return {
+            ...todo,
+            isCompleted: true,
+          };
+        }
+
+        return todo;
+      });
     },
   },
 }).mount("#app");
