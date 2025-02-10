@@ -8,7 +8,27 @@ const { createApp } = Vue;
 
 const app = {
   data() {
-    return {};
+    return {
+      isPurple: false,
+      circleColor: "",
+      circleSize: 200,
+      circleAngle: 0,
+    };
+  },
+
+  computed: {
+    circleClass() {
+      return this.isPurple ? "purple" : "";
+    },
+
+    circleStyle() {
+      return {
+        height: `${this.circleSize}px`,
+        width: `${this.circleSize}px`,
+        lineHeight: `${this.circleSize}px`,
+        transform: `rotate(${this.circleAngle}deg)`,
+      };
+    },
   },
 };
 

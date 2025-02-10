@@ -9,9 +9,9 @@
   </head>
   <body>
     <div id="app">
-      <label> <input type="checkbox" /> Purple </label>
+      <label> <input type="checkbox" v-model="isPurple" /> Purple </label>
 
-      <select>
+      <select v-model="circleColor">
         <option value="">White</option>
         <option value="text-black">Black</option>
         <option value="text-orange">Orange</option>
@@ -19,14 +19,20 @@
 
       <label>
         Circle Size
-        <input type="number" />
+        <input type="number" v-model="circleSize" />
       </label>
 
       <label>
         Circle Rotate
-        <input type="number" />
+        <input type="number" v-model="circleAngle" />
       </label>
-      <div class="circle">Hi!</div>
+      <div
+        class="circle"
+        :class="[circleClass, circleColor]"
+        :style="circleStyle"
+      >
+        Hi!
+      </div>
     </div>
 
     <script src="./main.js"></script>
