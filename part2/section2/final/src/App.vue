@@ -1,5 +1,5 @@
 <template>
-  <label> <input type="checkbox" v-model="isPurple" /> Purple </label>
+  <TogglePurple :togglePurple="togglePurple" />
 
   <select v-model="circleColor">
     <option value="">White</option>
@@ -22,6 +22,8 @@
 </template>
 
 <script>
+import TogglePurple from "./components/TogglePurple.vue";
+
 export default {
   data() {
     return {
@@ -30,6 +32,13 @@ export default {
       circleSize: 200,
       circleAngle: 0,
     };
+  },
+
+  methods: {
+    togglePurple() {
+      console.log("togglePurple ");
+      this.isPurple = !this.isPurple;
+    },
   },
 
   computed: {
@@ -45,6 +54,10 @@ export default {
         transform: `rotate(${this.circleAngle}deg)`,
       };
     },
+  },
+
+  components: {
+    TogglePurple,
   },
 };
 </script>
