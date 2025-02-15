@@ -1,28 +1,21 @@
 <template>
-  <TogglePurple :togglePurple="togglePurple" />
+  <TogglePurple :togglePurple />
 
-  <select v-model="circleColor">
-    <option value="">White</option>
-    <option value="text-black">Black</option>
-    <option value="text-orange">Orange</option>
-  </select>
+  <CircleColor :circleColor :changeCircleColor />
 
-  <label>
-    Circle Size
-    <input type="number" v-model="circleSize" />
-  </label>
+  <CircleSize :changeCircleSize :circleSize />
 
-  <label>
-    Circle Rotate
-    <input type="number" v-model="circleAngle" />
-  </label>
-  <div class="circle" :class="[circleClass, circleColor]" :style="circleStyle">
-    Hi!
-  </div>
+  <CircleRotate :changeCircleRotate :circleAngle />
+
+  <Circle :circleClass :circleColor :circleStyle />
 </template>
 
 <script>
 import TogglePurple from "./components/TogglePurple.vue";
+import CircleSize from "./components/CircleSize.vue";
+import CircleRotate from "./components/CircleRotate.vue";
+import Circle from "./components/Circle.vue";
+import CircleColor from "./components/CircleColor.vue";
 
 export default {
   data() {
@@ -38,6 +31,18 @@ export default {
     togglePurple() {
       console.log("togglePurple ");
       this.isPurple = !this.isPurple;
+    },
+
+    changeCircleSize(value) {
+      this.circleSize = value;
+    },
+
+    changeCircleRotate(value) {
+      this.circleAngle = value;
+    },
+
+    changeCircleColor(value) {
+      this.circleColor = value;
     },
   },
 
@@ -58,6 +63,10 @@ export default {
 
   components: {
     TogglePurple,
+    CircleSize,
+    CircleRotate,
+    Circle,
+    CircleColor,
   },
 };
 </script>
