@@ -1,7 +1,7 @@
 <template>
-  <TogglePurple :togglePurple />
+  <TogglePurple @togglePurple="togglePurple" />
 
-  <CircleColor :circleColor :changeCircleColor />
+  <CircleColor :circleColor @changeCircleColor="changeCircleColor" />
 
   <CircleSize :changeCircleSize :circleSize />
 

@@ -1,7 +1,7 @@
 <template>
   <select
     :value="circleColor"
-    @change="(event) => changeCircleColor(event.target.value)"
+    @change="(event) => $emit('change-circle-color', event.target.value)"
   >
     <option value="">White</option>
     <option value="text-black">Black</option>
@@ -11,6 +11,7 @@
 
 <script>
 export default {
-  props: ["circleColor", "changeCircleColor"],
+  props: ["circleColor"],
+  emits: ["change-circle-color"],
 };
 </script>
