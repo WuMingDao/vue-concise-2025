@@ -33,7 +33,7 @@ export default defineConfig({
         // fetch("/movieDetail?movieId=1203734")
         target: "https://m.maoyan.com/ajax/detailmovie",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/detailmovie/, ""),
+        rewrite: (path) => path.replace(/^\/movieDetail/, ""),
       },
     },
   },
