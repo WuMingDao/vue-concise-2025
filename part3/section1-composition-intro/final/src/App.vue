@@ -19,38 +19,46 @@
 </template>
 
 <script>
+import { ref } from "vue";
 import TogglePurple from "./components/TogglePurple.vue";
 import Circle from "./components/Circle.vue";
 import CircleColor from "./components/CircleColor.vue";
 import CircleProperty from "./components/CircleProperty.vue";
 
 export default {
-  data() {
-    return {
-      isPurple: false,
-      circleColor: "",
-      circleSize: 200,
-      circleAngle: 0,
-    };
-  },
-
-  methods: {
-    togglePurple() {
+  setup() {
+    const isPurple = ref(false);
+    function togglePurple() {
       console.log("togglePurple ");
-      this.isPurple = !this.isPurple;
-    },
+      isPurple.value = !isPurple.value;
+    }
 
-    changeCircleSize(value) {
-      this.circleSize = value;
-    },
+    const circleSize = ref(200);
+    function changeCircleSize(value) {
+      circleSize.value = value;
+    }
 
-    changeCircleRotate(value) {
-      this.circleAngle = value;
-    },
+    const circleAngle = ref(0);
+    function changeCircleRotate(value) {
+      circleAngle.value = value;
+    }
 
-    changeCircleColor(value) {
-      this.circleColor = value;
-    },
+    const circleColor = ref("");
+    function changeCircleColor(value) {
+      circleColor.value = value;
+    }
+
+    return {
+      isPurple,
+      circleColor,
+      circleSize,
+      circleAngle,
+
+      togglePurple,
+      changeCircleSize,
+      changeCircleRotate,
+      changeCircleColor,
+    };
   },
 
   computed: {
