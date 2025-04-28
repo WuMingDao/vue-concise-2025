@@ -11,16 +11,13 @@
 
 <script setup>
 import { onMounted, ref } from "vue";
+import { getEntertainmentNews } from "@/servers/apiEntertainment.js";
 
 const news = ref([]);
 
 onMounted(async () => {
-  const response = await fetch(
-    "https://www.mxnzp.com/api/news/list/v2?typeId=533&page=1&app_id=ojlfvmmmkjohhcup&app_secret=aKjHA6is0gA5x0x7getqvxjJWsF1xlb2"
-  );
+  const data = await getEntertainmentNews();
 
-  const data = await response.json();
-
-  news.value = data.data;
+  news.value = data;
 });
 </script>
