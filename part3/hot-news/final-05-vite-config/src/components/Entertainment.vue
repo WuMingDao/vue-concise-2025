@@ -11,7 +11,7 @@
 
 <script setup>
 import { onMounted, ref } from "vue";
-import { getEntertainmentNews } from "@/servers/apiEntertainment.js";
+import { getEntertainmentNews } from "@/services/apiEntertainment.js";
 
 const news = ref([]);
 
