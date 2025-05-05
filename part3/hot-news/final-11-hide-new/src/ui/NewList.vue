@@ -26,7 +26,7 @@
     </template>
   </van-card>
 
-  <h1 style="text-align: center" v-if="!news.length && isBookmarkList">
+  <h1 style="text-align: center" v-if="!filteredNews.length && isBookmarkList">
     暂时没有收藏
   </h1>
 </template>

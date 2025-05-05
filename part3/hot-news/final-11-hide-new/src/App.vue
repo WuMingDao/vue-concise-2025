@@ -24,7 +24,13 @@
   </div>
 
   <div v-show="showBookmark">
-    <BookMark :bookmarkNews :deleteBookmark :addBookmark />
+    <BookMark
+      :bookmarkNews
+      :deleteBookmark
+      :addBookmark
+      :addHiddenNews
+      :hiddenNews
+    />
   </div>
 </template>
 
