@@ -21,7 +21,7 @@ createApp({
         return;
       }
 
-      this.todoArray.push(this.inputText);
+      this.todoArray.push({ value: this.inputText, isComplete: false });
       this.inputText = "";
     },
 
